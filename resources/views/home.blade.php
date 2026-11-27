@@ -25,14 +25,15 @@
                     <span
                         class="grid h-11 w-11 place-items-center rounded-[1.1rem] bg-washi text-xl font-black text-vermillion shadow-[4px_4px_0_#17251e]">お</span>
                     <span class="leading-none">
-                        <span class="block font-brand text-2xl font-bold leading-none tracking-[-0.06em]">onigirilin</span>
+                        <span
+                            class="block font-brand text-2xl font-bold leading-none tracking-[-0.06em]">onigirilin</span>
                         <span
                             class="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-washi/75">Yogyakarta</span>
                     </span>
                 </a>
                 <div class="hidden items-center gap-8 text-sm font-bold md:flex">
-                    <a class="transition hover:text-[#f6cf40]" href="#menu">Menu</a>
-                    <a class="transition hover:text-[#f6cf40]" href="#cerita">Cerita kami</a>
+                    <a class="transition hover:text-[#f6cf40] active:text-[#f6cf40]" href="#menu">Menu</a>
+                    <a class="transition hover:text-[#f6cf40] active:text-[#f6cf40]" href="#cerita">Cerita kami</a>
                     <a class="rounded-full border border-washi/60 px-5 py-2.5 transition hover:bg-washi hover:text-vermillion"
                         href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20pesan."
                         target="_blank" rel="noopener">Pesan sekarang</a>
@@ -54,10 +55,10 @@
                         gurih, dibungkus rapi, dan dibuat untuk menemani hari-harimu di Jogja.</p>
                     <div class="mt-9 flex flex-wrap gap-4">
                         <a href="#menu"
-                            class="rounded-full bg-[#f6cf40] px-6 py-3.5 text-sm font-black text-nori shadow-[4px_4px_0_#17251e] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#17251e]">Lihat
+                            class="rounded-full bg-[#f6cf40] px-6 py-3.5 text-sm font-black text-nori shadow-[4px_4px_0_#17251e] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#17251e] active:-translate-y-0.5 active:shadow-[6px_6px_0_#17251e]">Lihat
                             pilihan rasa</a>
                         <a href="#cerita"
-                            class="rounded-full border border-washi/60 px-6 py-3.5 text-sm font-bold transition hover:bg-washi/10">Kenalan
+                            class="rounded-full border border-washi/60 px-6 py-3.5 text-sm font-bold transition hover:bg-washi/10 active:bg-washi/10">Kenalan
                             dulu</a>
                     </div>
                     <div class="mt-12 flex items-center gap-4 text-sm font-medium text-washi/75">
@@ -68,9 +69,6 @@
 
                 <div class="relative mx-auto w-full max-w-lg lg:max-w-none">
                     <div
-                        class="absolute -left-5 top-8 rotate-[-8deg] rounded-lg bg-[#f6cf40] px-4 py-2 text-sm font-black text-nori shadow-[3px_3px_0_#17251e]">
-                        Fresh setiap pesanan!</div>
-                    <div
                         class="relative overflow-hidden rounded-[2.8rem] border-[9px] border-washi bg-nori p-2 shadow-[14px_14px_0_rgba(23,37,30,.65)]">
                         <img src="{{ asset('images/onigiri-packaging.jpg') }}" alt="Onigiri Lin yang dibungkus rapi"
                             class="aspect-4/3 w-full rounded-[2.2rem] object-cover object-center">
@@ -80,6 +78,9 @@
                             <p class="mt-0.5 text-lg font-black">Yogyakarta</p>
                         </div>
                     </div>
+                    <div
+                        class="absolute -left-5 top-8 rotate-[-8deg] rounded-lg bg-[#f6cf40] px-4 py-2 text-sm font-black text-nori shadow-[3px_3px_0_#17251e]">
+                        Fresh setiap pesanan!</div>
                     <div
                         class="absolute -bottom-7 -right-3 grid h-24 w-24 rotate-12 place-items-center rounded-full border-4 border-nori bg-washi text-center text-xs font-black leading-tight text-vermillion shadow-[4px_4px_0_#17251e] sm:h-28 sm:w-28">
                         Dari dapur<br>kecil kami<br>untukmu</div>
@@ -133,7 +134,7 @@
                         <p class="mt-2 text-sm leading-6 text-washi/70">Ayam dengan mayonnaise creamy yang membuat tiap
                             gigitan makin nikmat.</p>
                         <div class="mt-7 flex items-end justify-between"><span
-                                class="text-2xl font-black text-[#f6cf40]">Rp7.000</span><span
+                                class="text-2xl font-black text-[#f6cf40]">Rp8.000</span><span
                                 class="text-sm font-bold">02 / 03</span></div>
                     </article>
                     <article
@@ -150,19 +151,42 @@
                     </article>
                 </div>
 
-                <div
-                    class="mt-10 grid gap-7 rounded-4xl bg-vermillion p-7 text-washi md:grid-cols-[1.1fr_.9fr] md:p-10">
-                    <div>
-                        <p class="text-sm font-black uppercase tracking-[0.16em] text-[#f6cf40]">Pesan ramai-ramai?</p>
-                        <h3 class="mt-2 text-3xl font-black tracking-[-0.04em]">Racik bundle sesuai selera.</h3>
-                        <p class="mt-3 max-w-md leading-7 text-washi/80">Pilih beberapa rasa untuk teman kantor, kelas,
-                            atau kumpul santai. Bilang jumlah dan rasa yang kamu mau, kami bantu siapkan.</p>
+                <div class="mt-10 rounded-4xl bg-vermillion p-7 text-washi md:p-10">
+                    <div class="max-w-2xl">
+                        <p class="text-sm font-black uppercase tracking-[0.16em] text-[#f6cf40]">Lebih hemat, lebih
+                            ramai</p>
+                        <h3 class="mt-2 text-3xl font-black tracking-[-0.04em]">Paket bundle favorit.</h3>
+                        <p class="mt-3 leading-7 text-washi/80">Dua atau tiga rasa sekaligus untuk menemani kelas,
+                            kantor, atau kumpul santai.</p>
                     </div>
-                    <div class="flex items-center md:justify-end"><a
-                            href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20tanya%20paket%20bundle."
+                    <div class="mt-7 grid gap-4 md:grid-cols-3">
+                        <a href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20pesan%20bundle%20Chicken%20Mayo%20%2B%20Salted%20Chicken."
                             target="_blank" rel="noopener"
-                            class="inline-flex items-center gap-3 rounded-full bg-washi px-6 py-4 font-black text-vermillion shadow-[4px_4px_0_#17251e] transition hover:-translate-y-0.5">Tanya
-                            paket bundle <span aria-hidden="true">↗</span></a></div>
+                            class="group rounded-2xl border border-washi/30 bg-washi/10 p-5 transition hover:-translate-y-1 hover:bg-washi hover:text-nori">
+                            <p
+                                class="text-xs font-black uppercase tracking-[0.14em] text-[#f6cf40] group-hover:text-vermillion">
+                                Paket duo</p>
+                            <p class="mt-3 text-lg font-black leading-tight">Chicken Mayo<br>+ Salted Chicken</p>
+                            <p class="mt-5 text-2xl font-black text-[#f6cf40] group-hover:text-vermillion">Rp14.000</p>
+                        </a>
+                        <a href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20pesan%20bundle%20Chicken%20Mayo%20%2B%20Creamy%20Egg."
+                            target="_blank" rel="noopener"
+                            class="group rounded-2xl border border-washi/30 bg-washi/10 p-5 transition hover:-translate-y-1 hover:bg-washi hover:text-nori">
+                            <p
+                                class="text-xs font-black uppercase tracking-[0.14em] text-[#f6cf40] group-hover:text-vermillion">
+                                Paket creamy</p>
+                            <p class="mt-3 text-lg font-black leading-tight">Chicken Mayo<br>+ Creamy Egg</p>
+                            <p class="mt-5 text-2xl font-black text-[#f6cf40] group-hover:text-vermillion">Rp13.000</p>
+                        </a>
+                        <a href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20pesan%20bundle%20All%20Variant%20%283%20rasa%29."
+                            target="_blank" rel="noopener"
+                            class="group rounded-2xl border-2 border-[#f6cf40] bg-[#f6cf40] p-5 text-nori shadow-[4px_4px_0_#17251e] transition hover:-translate-y-1 hover:bg-washi">
+                            <p class="text-xs font-black uppercase tracking-[0.14em] text-vermillion">Paket lengkap</p>
+                            <p class="mt-3 text-lg font-black leading-tight">All Variant<br><span
+                                    class="text-sm font-bold">include 3 rasa</span></p>
+                            <p class="mt-5 text-2xl font-black text-vermillion">Rp20.000</p>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
