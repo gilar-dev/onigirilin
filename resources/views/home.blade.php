@@ -1,17 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends("layouts.app")
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#c93227" />
-    <meta name="description"
-        content="Onigiri rumahan, fresh dibuat untuk area Yogyakarta. Pilih rasa favoritmu dan pesan segera.">
-    <title>Onigirilin — Full Nori, Full Tasty</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="font-sans text-nori antialiased">
+@section("content")
     <main class="overflow-hidden">
         <section class="relative isolate min-h-190 overflow-hidden bg-vermillion text-washi sm:min-h-200">
             <div class="absolute -left-32 top-20 h-80 w-80 rounded-full border-34 border-washi/10"></div>
@@ -26,8 +15,7 @@
                     <span
                         class="grid h-11 w-11 place-items-center rounded-[1.1rem] bg-washi text-xl font-black text-vermillion shadow-[4px_4px_0_#17251e]">お</span>
                     <span class="leading-none">
-                        <span
-                            class="block font-brand text-2xl font-bold leading-none tracking-[-0.06em]">onigirilin</span>
+                        <span class="block font-brand text-2xl font-bold leading-none tracking-[-0.06em]">onigirilin</span>
                         <span
                             class="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-washi/75">Yogyakarta</span>
                     </span>
@@ -113,8 +101,7 @@
                         pas. Mix rasa untuk pesananmu!</p>
                 </div>
 
-                <!-- Products container -->
-                {{ view("./home/products") }}
+                <x-products name="Yowaimo" />
 
                 <div class="mt-10 rounded-4xl bg-vermillion p-7 text-washi md:p-10">
                     <div class="max-w-2xl">
@@ -204,6 +191,4 @@
             </div>
         </footer>
     </main>
-</body>
-
-</html>
+@endsection
