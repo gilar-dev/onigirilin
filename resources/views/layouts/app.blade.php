@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#c93227" />
-    <meta name="favicon" content="https://onigirilin.store/images/menu-onigiri.jpg" />
+    <link rel="icon" href="https://onigirilin.store/images/menu-onigiri.jpg" />
     <title>
         @yield("title", "Onigirilin — Full Nori, Full Tasty")
     </title>
@@ -18,7 +18,7 @@
     <meta property="og:title" content="@yield('og_type', 'Onigirilin — Full Nori, Full Tasty')" />
     <meta property="og:description"
         content="@yield('og_description', 'Dari Jogja, untuk Jogja. Makanan kecil untuk momen yang besar.')" />
-    <meta property="og:url" content="@yield('og_url', url()->current())" />
+    <meta property="og:url" content="@yield('og_url', 'https://onigirilin.store')" />
 
     {{-- OpenGraph image --}}
     <meta property="og:image" content="https://onigirilin.store/images/menu-onigiri.jpg">
