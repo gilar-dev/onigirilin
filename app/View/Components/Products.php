@@ -10,10 +10,9 @@ use Illuminate\View\Component;
 
 class Products extends Component
 {
-    public function __construct(
-        public string $name,
-    ) {
-        $this->$name = $name;
+    public function __construct()
+    {
+
     }
 
     public function render(): View|Closure|string

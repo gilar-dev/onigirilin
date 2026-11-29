@@ -1,0 +1,3 @@
+@extends('layouts.admin')
+@section('title','Dashboard Admin')
+@section('content')<h1 class="text-3xl font-black">Dashboard</h1><p class="mt-2 text-nori/70">Kelola katalog dan testimoni Onigirilin.</p><div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">@foreach([['Menu',$productCount],['Bundle',$bundleCount],['Promo aktif',$activePromotionCount],['Ulasan menunggu',$pendingReviewCount]] as [$label,$count])<div class="rounded-2xl border-2 border-nori bg-white p-5"><p class="text-sm">{{ $label }}</p><p class="mt-2 text-3xl font-black text-vermillion">{{ $count }}</p></div>@endforeach</div>@endsection

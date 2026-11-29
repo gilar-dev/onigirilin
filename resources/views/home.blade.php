@@ -101,7 +101,7 @@
                         pas. Mix rasa untuk pesananmu!</p>
                 </div>
 
-                <x-products name="Yowaimo" />
+                <x-products />
 
                 <div class="mt-10 rounded-4xl bg-vermillion p-7 text-washi md:p-10">
                     <div class="max-w-2xl">

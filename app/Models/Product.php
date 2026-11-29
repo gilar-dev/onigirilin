@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Fillable(['name', 'slug', 'short_description', 'description', 'price', 'image_path', 'is_active', 'is_available', 'sort_order'])]
+class Product extends Model
+{
+    public function bundleItems(): HasMany
+    {
+        return $this->hasMany(BundleItem::class);
+    }
+
+    public function promotions(): HasMany
+    {
+        return $this->hasMany(Promotion::class);
+    }
+
+    public function scopeVisible(Builder $query): Builder
+    {
+        return $query->where('is_active', true)->where('is_available', true);
+    }
+
+    protected function casts(): array
+    {
+        return ['price' => 'integer', 'is_active' => 'boolean', 'is_available' => 'boolean', 'sort_order' => 'integer'];
+    }
+}
