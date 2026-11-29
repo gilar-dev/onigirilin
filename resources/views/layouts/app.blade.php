@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Onigirilin" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:type" content="@yield('og_type', 'website')" />
-    <meta property="og:title" content="@yield('og_type', 'Onigrilin — Full Nori, Full Tasty')" />
+    <meta property="og:title" content="@yield('og_type', 'Onigirilin — Full Nori, Full Tasty')" />
     <meta property="og:description"
         content="@yield('og_description', 'Dari Jogja, untuk Jogja. Makanan kecil untuk momen yang besar.')" />
     <meta property="og:url" content="@yield('og_url', url()->current())" />
