@@ -18,10 +18,7 @@ class RedirectLaravelCloudDomain
     public function handle(Request $request, Closure $next): Response
     {
         if (str_ends_with($request->getHost(), ".laravel.cloud")) {
-            $pimaryUrl = rtrim("app.url", "/");
-            $targetUrl = $pimaryUrl . $request->getRequestUri();
-
-            return redirect()->away($targetUrl, 301);
+            return redirect()->away("onigirilin.store", 301);
         }
         return $next($request);
     }
