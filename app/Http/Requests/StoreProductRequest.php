@@ -8,6 +8,15 @@ use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        if (! $this->filled('slug') && is_string($this->input('name'))) {
+            $this->merge([
+                'slug' => trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', mb_strtolower($this->input('name'))) ?? '', '-'),
+            ]);
+        }
+    }
+
     /**
      * Determine if the user is authorized to make this request.
      */

@@ -1,3 +1,4 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css");
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -19,5 +20,55 @@
 
     body {
         background: var(--color-washi);
+    }
+}
+
+@layer components {
+    .product-form-input {
+        @apply mt-1.5 block min-h-11 w-full rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
+    }
+
+    .dashboard-washi {
+        --petal: rgb(183 123 59 / 14%);
+        background-image:
+            radial-gradient(ellipse 12px 21px at center, transparent 79%, var(--petal) 81% 88%, transparent 91%),
+            radial-gradient(ellipse 21px 12px at center, transparent 79%, var(--petal) 81% 88%, transparent 91%);
+        background-size: 40px 40px;
+    }
+
+    .dashboard-stat {
+        @apply rounded-2xl border border-nori/20 bg-[#fffbf2] shadow-[0_3px_0_#dfd2b9];
+        background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 7px, rgb(183 123 59 / 24%) 7px 8px);
+        background-position: right bottom;
+        background-size: 3.5rem 3.5rem;
+        background-repeat: no-repeat;
+    }
+
+    .dashboard-stat-control {
+        @apply flex flex-col gap-3 rounded-2xl p-4 text-sm font-bold sm:p-6;
+    }
+
+    .dashboard-stat-control strong {
+        @apply text-4xl leading-none font-black tracking-tight text-vermillion tabular-nums sm:text-5xl;
+    }
+
+    .dashboard-action {
+        @apply touch-manipulation motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-px active:brightness-95;
+    }
+
+    .admin-header-action {
+        @apply inline-flex min-h-11 items-center justify-center rounded-full px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermillion;
+    }
+
+    .dashboard-stat:is(:focus-visible, :focus-within) {
+        outline: 2px solid var(--color-vermillion);
+        outline-offset: 3px;
+    }
+
+    @media (hover: hover) {
+        .dashboard-stat:hover {
+            border-color: var(--color-yogya);
+            box-shadow: 0 5px 0 #dfd2b9;
+        }
     }
 }

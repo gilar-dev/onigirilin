@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#c93227" />
-    <link rel="icon" href="https://onigirilin.store/images/menu-onigiri.jpg" />
+    <link rel="icon" href="/images/menu-onigiri.jpg" />
     <title>
         @yield("title", "Onigirilin — Full Nori, Full Tasty")
     </title>
