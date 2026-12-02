@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Filesystem\Cloud;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['name', 'slug', 'short_description', 'description', 'price', 'image_path', 'is_active', 'is_available', 'sort_order'])]
@@ -18,7 +18,16 @@ class Product extends Model
             return null;
         }
 
-        return asset('storage/' . $this->image_path);
+        if (str_starts_with($this->image_path, 'products/uploads/')) {
+            $disk = Storage::disk('public');
+            if (! $disk instanceof Cloud) {
+                throw new \LogicException('Disk public harus mendukung URL publik untuk foto produk.');
+            }
+
+            return $disk->url($this->image_path);
+        }
+
+        return asset($this->image_path);
     }
 
     public function bundleItems(): HasMany

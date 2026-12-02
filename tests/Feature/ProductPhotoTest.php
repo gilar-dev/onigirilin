@@ -15,7 +15,7 @@ class ProductPhotoTest extends TestCase
 
     public function test_admin_can_publish_keep_replace_and_delete_a_product_photo(): void
     {
-        $disk = Storage::fake('public');
+        $disk = Storage::fake('public', ['url' => 'https://photos.example.test']);
         $this->withoutVite()->actingAs(User::factory()->create(['role' => 'admin']));
         $data = ['name' => 'Chicken Mayo', 'slug' => 'chicken-mayo', 'price' => 7000, 'is_active' => 1, 'is_available' => 1];
 
@@ -25,6 +25,8 @@ class ProductPhotoTest extends TestCase
         $product = Product::sole();
         $original = $product->image_path;
         $disk->assertExists($original);
+        $this->get(route('admin.products.edit', $product))->assertOk()
+            ->assertSee('src="https://photos.example.test/'.$original.'"', false);
         $this->get('/')->assertOk()->assertSee($disk->url($original));
 
         $edit = route('admin.products.update', $product);
