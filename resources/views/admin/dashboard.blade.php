@@ -15,7 +15,7 @@
                 </a>
             </div>
             <div class="relative min-h-36 border-t-2 border-nori md:border-t-0 md:border-l-2">
-                <img src="{{ asset('images/onigiri-packaging.jpg') }}" alt="Onigiri Onigirilin dalam kemasan"
+                <img src="{{ asset('images/dashboard-wallpaper.jpg') }}" alt="Onigiri Onigirilin dalam kemasan"
                     class="absolute inset-0 size-full object-cover object-center">
             </div>
         </section>

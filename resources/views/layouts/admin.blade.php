@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#c93227" />
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
     <title>
-        @yield('title', 'Admin Onigirilin')
+        @yield('title', 'Onigirilin — Admin Dashboard')
     </title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

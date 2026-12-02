@@ -12,7 +12,7 @@
                 <p class="mt-2 text-sm text-washi/85">{{ $product->name }}</p>
             @endif
         </header>
-        <form method="POST" data-auto-product-slug
+        <form method="POST" enctype="multipart/form-data" data-auto-product-slug
             action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}"
             class="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             @csrf
@@ -29,9 +29,8 @@
                         'sort_order' => 'Urutan tampil',
                         'short_description' => 'Deskripsi singkat',
                         'description' => 'Deskripsi lengkap',
-                        'image_path' => 'URL atau path gambar',
                     ] as $field => $label)
-                        <div @class(['min-w-0', 'sm:col-span-2' => in_array($field, ['short_description', 'description', 'image_path'])])>
+                        <div @class(['min-w-0', 'sm:col-span-2' => in_array($field, ['short_description', 'description'])])>
                             <label for="product-{{ $field }}" class="text-sm font-bold">{{ $label }}</label>
                             @if ($field === 'description')
                                 <textarea id="product-description" name="description" rows="4" class="product-form-input"
@@ -55,6 +54,18 @@
                             @enderror
                         </div>
                     @endforeach
+                    <div class="min-w-0 sm:col-span-2">
+                        <label for="product-photo" class="text-sm font-bold">Foto varian</label>
+                        <input type="file" id="product-photo" name="photo" accept="image/jpeg,image/png,image/webp"
+                            class="product-form-input" aria-describedby="photo-hint">
+                        <p id="photo-hint" class="mt-1 text-xs">JPG, PNG, atau WebP, maksimal 2 MB. Kosongkan untuk mempertahankan foto saat ini.</p>
+                        @error('photo')
+                            <p role="alert" class="text-sm text-vermillion">{{ $message }}</p>
+                        @enderror
+                        <img id="photo-preview" data-original="{{ $product->photoUrl() }}"
+                            @if ($product->photoUrl()) src="{{ $product->photoUrl() }}" @else hidden @endif
+                            class="mt-3 max-h-48 rounded-xl object-contain" alt="Pratinjau foto varian">
+                    </div>
                 </div>
             </section>
             <section aria-labelledby="product-status" class="rounded-3xl border border-nori/25 bg-[#fffbf2] p-5 sm:p-6">

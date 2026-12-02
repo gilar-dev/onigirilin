@@ -29,7 +29,7 @@ class UpdateProductRequest extends FormRequest
             'short_description' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'integer', 'min:0'],
-            'image_path' => ['nullable', 'string', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
             'is_active' => ['boolean'],
             'is_available' => ['boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:65535'],
