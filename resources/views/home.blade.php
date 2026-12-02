@@ -22,6 +22,9 @@
                 </a>
                 <div class="hidden items-center gap-8 text-sm font-bold md:flex">
                     <a class="transition hover:text-[#f6cf40] active:text-[#f6cf40]" href="#menu">Menu</a>
+                    @if ($reviews->isNotEmpty())
+                        <a class="transition hover:text-[#f6cf40]" href="#ulasan">Ulasan</a>
+                    @endif
                     <a class="transition hover:text-[#f6cf40] active:text-[#f6cf40]" href="#cerita">Cerita kami</a>
                     <a class="rounded-full border border-washi/60 px-5 py-2.5 transition hover:bg-washi hover:text-vermillion"
                         href="https://wa.me/6282225139255?text=Halo%20Onigiri%20Lin%2C%20saya%20ingin%20pesan."
@@ -101,6 +104,25 @@
                 </div>
 
                 <x-products />
+
+                @if ($reviews->isNotEmpty())
+                    <section id="ulasan" aria-labelledby="judul-ulasan"
+                        class="mt-12 scroll-mt-5 rounded-[2rem] border-2 border-nori bg-nori p-5 text-washi shadow-[5px_5px_0_var(--color-yogya)] sm:p-8">
+                        <h2 id="judul-ulasan" class="mb-6 border-b border-washi/25 pb-4 font-brand text-3xl font-bold sm:text-4xl">Ulasan pelanggan</h2>
+                        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            @foreach ($reviews as $review)
+                                <figure class="flex min-w-0 flex-col rounded-2xl border-t-4 border-yogya bg-[#fffbf2] p-5 text-nori wrap-anywhere">
+                                    <p class="mb-3 text-vermillion">
+                                        <span class="sr-only">Penilaian {{ $review->rating }} dari 5 bintang</span>
+                                        <span aria-hidden="true" class="tracking-widest">{{ str_repeat('★', $review->rating) }}{{ str_repeat('☆', 5 - $review->rating) }}</span>
+                                    </p>
+                                    <blockquote class="grow whitespace-pre-line leading-relaxed">{{ $review->comment }}</blockquote>
+                                    <figcaption class="mt-5 text-sm font-bold">— {{ $review->display_name }}</figcaption>
+                                </figure>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
 
                 <div class="mt-10 rounded-4xl bg-vermillion p-7 text-washi md:p-10">
                     <div class="max-w-2xl">

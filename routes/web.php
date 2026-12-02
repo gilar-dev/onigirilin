@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\CustomerReviewController;
+use App\Http\Controllers\Admin\ReviewInvitationController;
 use App\Http\Controllers\Admin\BundleController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
@@ -10,6 +12,8 @@ use App\Http\Controllers\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('home');
+Route::get('/review/{token}', [CustomerReviewController::class, 'show'])->where('token', '[a-f0-9]{64}')->name('customer-reviews.show');
+Route::post('/review/{token}', [CustomerReviewController::class, 'store'])->where('token', '[a-f0-9]{64}')->middleware('throttle:20,1')->name('customer-reviews.store');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/admin/login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -22,6 +26,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('bundles', BundleController::class);
     Route::resource('promotions', PromotionController::class);
     Route::get('reviews', [ReviewController::class, 'index'])->name('reviews.index');
+    Route::post('review-invitations', ReviewInvitationController::class)->name('review-invitations.store');
     Route::patch('reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
