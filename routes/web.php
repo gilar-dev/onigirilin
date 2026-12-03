@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PublishedReviewController;
 use App\Http\Controllers\CustomerReviewController;
 use App\Http\Controllers\Admin\ReviewInvitationController;
 use App\Http\Controllers\Admin\BundleController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('home');
+Route::get('/reviews', PublishedReviewController::class)->name('reviews.index');
 Route::get('/review/{token}', [CustomerReviewController::class, 'show'])->where('token', '[a-f0-9]{64}')->name('customer-reviews.show');
 Route::post('/review/{token}', [CustomerReviewController::class, 'store'])->where('token', '[a-f0-9]{64}')->middleware('throttle:20,1')->name('customer-reviews.store');
 

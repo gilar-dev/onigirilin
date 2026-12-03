@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ReviewSubmitted;
 use App\Models\Review;
 use App\Models\ReviewInvitation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class CustomerReviewController extends Controller
 {
@@ -26,17 +28,21 @@ class CustomerReviewController extends Controller
             'rating' => ['required', 'integer', 'between:1,5'],
             'comment' => ['required', 'string', 'max:2000'],
         ]);
-        $saved = DB::transaction(function () use ($token, $data): bool {
+        $review = DB::transaction(function () use ($token, $data): ?Review {
             if ($this->availableInvitation($token)->update(['used_at' => now()]) !== 1) {
-                return false;
+                return null;
             }
             $invitation = ReviewInvitation::where('token_hash', hash('sha256', $token))->firstOrFail();
-            Review::create($data + ['order_id' => $invitation->order_id, 'customer_id' => $invitation->order?->customer_id, 'status' => 'pending']);
-
-            return true;
+            return Review::create($data + ['order_id' => $invitation->order_id, 'customer_id' => $invitation->order?->customer_id, 'status' => 'pending']);
         });
 
-        return $this->page($saved ? 'received' : 'unavailable');
+        if (! $review) {
+            return $this->page('unavailable');
+        }
+
+        rescue(fn () => Mail::to(config('mail.review_recipient'))->queue(new ReviewSubmitted($review)));
+
+        return $this->page('received');
     }
 
     private function availableInvitation(string $token): Builder

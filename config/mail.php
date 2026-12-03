@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'review_recipient' => env('REVIEW_NOTIFICATION_EMAIL', 'venividivici096@gmail.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

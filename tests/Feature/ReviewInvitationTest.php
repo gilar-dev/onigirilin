@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ReviewSubmitted;
+use Illuminate\Support\Facades\Mail;
 use App\Models\Review;
 use App\Models\ReviewInvitation;
 use App\Models\User;
@@ -15,6 +17,7 @@ class ReviewInvitationTest extends TestCase
     public function test_independent_invitations_remain_active_until_the_first_valid_review(): void
     {
         $this->withoutVite();
+        Mail::fake();
         $issue = route('admin.review-invitations.store');
         $this->post($issue)->assertRedirect(route('login'));
         $admin = User::factory()->create(['role' => 'admin']);
@@ -26,12 +29,21 @@ class ReviewInvitationTest extends TestCase
         $this->travel(1)->years();
         $this->post(route('admin.logout'));
         $this->get($old)->assertOk();
-        $this->get($link)->assertOk()->assertSee('Nama tampilan');
+        $this->get($link)->assertOk()->assertSee('Nama tampilan')->assertDontSee('onigirilin-ojigi.gif');
         $this->post($link, ['rating' => 9])->assertSessionHasErrors(['display_name', 'rating', 'comment']);
         $this->assertEquals(2, ReviewInvitation::whereNull('used_at')->count());
+        Mail::assertNothingQueued();
         $data = ['display_name' => 'Nori Jogja', 'rating' => 5, 'comment' => 'Isian favorit saya'];
-        $this->post($link, $data)->assertOk()->assertSee('Terima kasih');
+        $this->post($link, $data)->assertOk()->assertSee('Terima kasih')->assertSee('onigirilin-ojigi.gif');
         $this->post($link, $data)->assertGone();
+        Mail::assertQueuedCount(1);
+        Mail::assertQueued(ReviewSubmitted::class, function (ReviewSubmitted $mail) use ($data): bool {
+            $mail->assertSeeInHtml($data['display_name']);
+            $mail->assertSeeInHtml($data['comment']);
+            $mail->assertSeeInHtml(route('admin.reviews.index'));
+
+            return $mail->hasTo(config('mail.review_recipient')) && $mail->review->is(Review::sole());
+        });
         $this->assertSame('pending', Review::sole()->status);
         $this->get('/')->assertOk()->assertDontSee($data['comment']);
         $this->actingAs($admin)->patch(route('admin.reviews.update', Review::sole()), ['status' => 'approved'])->assertRedirect();

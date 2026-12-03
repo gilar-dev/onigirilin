@@ -1,5 +1,19 @@
 const productForm = document.querySelector('[data-auto-product-slug]');
 
+const mobileNav = document.querySelector('#mobile-nav');
+if (mobileNav) {
+    document.querySelector('#mobile-nav-open').addEventListener('click', () => mobileNav.showModal());
+    mobileNav.addEventListener('click', (event) => {
+        const outside = event.target === mobileNav && event.clientX < mobileNav.getBoundingClientRect().left;
+        if (outside || event.target.closest('a[href]')) {
+            mobileNav.close();
+        }
+    });
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+        if (event.matches && mobileNav.open) mobileNav.close();
+    });
+}
+
 if (productForm) {
     const name = productForm.elements.namedItem('name');
     const slug = productForm.elements.namedItem('slug');

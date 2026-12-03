@@ -1,9 +1,11 @@
 @extends('layouts.admin')
 @section('content')
     <h1 class="text-3xl font-black">Moderasi ulasan</h1>
-    <form method="POST" action="{{ route('admin.review-invitations.store') }}" class="my-6 space-y-3 rounded-2xl border border-nori bg-white p-5">
+    <form method="POST" action="{{ route('admin.review-invitations.store') }}"
+        class="my-6 space-y-3 rounded-2xl border border-nori bg-white p-5">
         @csrf
-        <p class="text-sm">Buat satu tautan untuk setiap pelanggan. Tautan tetap aktif sampai satu ulasan berhasil dikirim.</p>
+        <p class="text-sm">Buat satu tautan untuk setiap pelanggan. Tautan tetap aktif sampai satu ulasan berhasil dikirim.
+        </p>
         <button class="rounded-xl bg-nori px-4 py-2 text-washi">Buat tautan ulasan</button>
         @if (session('invitation_url'))
             <label class="block">Salin tautan ini untuk pelanggan
