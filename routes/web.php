@@ -16,6 +16,7 @@ Route::get('/', LandingPageController::class)->name('home');
 Route::get('/reviews', PublishedReviewController::class)->name('reviews.index');
 Route::get('/review/{token}', [CustomerReviewController::class, 'show'])->where('token', '[a-f0-9]{64}')->name('customer-reviews.show');
 Route::post('/review/{token}', [CustomerReviewController::class, 'store'])->where('token', '[a-f0-9]{64}')->middleware('throttle:20,1')->name('customer-reviews.store');
+Route::get('/send-email', [LandingPageController::class, 'sendEmail']);
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/admin/login', [AuthenticatedSessionController::class, 'create'])->name('login');

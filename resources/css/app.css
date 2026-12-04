@@ -26,8 +26,15 @@
 }
 
 @keyframes home-arrive {
-    from { opacity: 0.35; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0.35;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -72,8 +79,13 @@
         border-left: 3px solid var(--color-nori);
     }
 
-    .mobile-nav::backdrop { background: rgb(23 37 30 / 60%); }
-    html:has(.mobile-nav[open]) { overflow: hidden; }
+    .mobile-nav::backdrop {
+        background: rgb(23 37 30 / 60%);
+    }
+
+    html:has(.mobile-nav[open]) {
+        overflow: hidden;
+    }
 
     .mobile-nav-link {
         @apply flex min-h-12 items-center rounded-xl border border-nori/25 bg-white px-4 py-3 font-bold hover:bg-nori hover:text-washi active:bg-vermillion active:text-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition motion-safe:hover:translate-x-0.5 motion-safe:active:scale-[.98];
@@ -84,12 +96,20 @@
             transform: translateX(100%);
             transition: transform 220ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
         }
-        .mobile-nav[open] { transform: translateX(0); }
-        @starting-style { .mobile-nav[open] { transform: translateX(100%); } }
+
+        .mobile-nav[open] {
+            transform: translateX(0);
+        }
+
+        @starting-style {
+            .mobile-nav[open] {
+                transform: translateX(100%);
+            }
+        }
     }
 
     .product-form-input {
-        @apply mt-1.5 block min-h-11 w-full rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
+        @apply mt-1.5 block min-h-11 w-full field-sizing-content resize-none rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
     }
 
     .dashboard-washi {

@@ -8,10 +8,11 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Collection;
 
 class Products extends Component
 {
-    public $products;
+    public Collection $products;
 
     public function __construct()
     {

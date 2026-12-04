@@ -3,7 +3,7 @@
         <article
             class="home-menu-card flex min-w-0 flex-col overflow-hidden rounded-3xl border border-nori/30 bg-[#fffbf2] shadow-[0_4px_0_#dfd2b9] wrap-anywhere">
             @if ($url = $product->photoUrl())
-                <img src="{{ $url }}" alt="{{ $product->name }}" loading="lazy" class="aspect-[3/2] w-full object-cover">
+                <img src="{{ $url }}" alt="{{ $product->name }}" loading="lazy" class="aspect-3/2 w-full object-cover">
             @endif
             <div class="flex grow flex-col border-t-4 border-yogya p-5 sm:p-6">
                 <h3 class="text-2xl font-black">{{ $product->name }}</h3>
