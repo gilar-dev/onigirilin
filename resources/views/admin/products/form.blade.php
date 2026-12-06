@@ -2,6 +2,9 @@
 @section('title', $product->exists ? 'Ubah varian' : 'Tambah varian')
 @section('body-class', 'dashboard-washi')
 @section('content')
+    @error('product')
+        <p role="alert" class="mb-4 font-bold text-vermillion">{{ $message }}</p>
+    @enderror
     <main class="mx-auto max-w-5xl pb-10">
         <a href="{{ route('admin.products.index') }}" class="dashboard-action inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold hover:text-vermillion">
             <span aria-hidden="true">←</span> Daftar varian

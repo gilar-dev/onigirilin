@@ -3,16 +3,31 @@
 namespace Tests\Feature;
 
 use App\Mail\ReviewSubmitted;
-use Illuminate\Support\Facades\Mail;
 use App\Models\Review;
 use App\Models\ReviewInvitation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 class ReviewInvitationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_failed_notification_logs_the_review_id_and_error_without_customer_content(): void
+    {
+        $review = Review::create(['display_name' => 'Nori', 'rating' => 5, 'comment' => 'Komentar pelanggan']);
+        Log::shouldReceive('error')->once()->with('Pengiriman email notifikasi ulasan gagal.', [
+            'review_id' => $review->id,
+            'mailer' => config('mail.default'),
+            'exception_class' => RuntimeException::class,
+            'exception_code' => 503,
+        ]);
+
+        (new ReviewSubmitted($review))->failed(new RuntimeException('Detail respons penyedia', 503));
+    }
 
     public function test_independent_invitations_remain_active_until_the_first_valid_review(): void
     {
@@ -36,11 +51,13 @@ class ReviewInvitationTest extends TestCase
         $data = ['display_name' => 'Nori Jogja', 'rating' => 5, 'comment' => 'Isian favorit saya'];
         $this->post($link, $data)->assertOk()->assertSee('Terima kasih')->assertSee('onigirilin-ojigi.gif');
         $this->post($link, $data)->assertGone();
+        $this->assertSame(1, ReviewInvitation::whereNotNull('used_at')->count());
         Mail::assertQueuedCount(1);
         Mail::assertQueued(ReviewSubmitted::class, function (ReviewSubmitted $mail) use ($data): bool {
             $mail->assertSeeInHtml($data['display_name']);
             $mail->assertSeeInHtml($data['comment']);
             $mail->assertSeeInHtml(route('admin.reviews.index'));
+            $mail->assertSeeInHtml(asset('images/onigirilin-email.png'));
 
             return $mail->hasTo(config('mail.review_recipient')) && $mail->review->is(Review::sole());
         });

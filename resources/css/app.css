@@ -94,6 +94,7 @@
     @media (prefers-reduced-motion: no-preference) {
         .mobile-nav {
             transform: translateX(100%);
+            /* Keep the dialog in the top layer until its slide-out animation ends. */
             transition: transform 220ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
         }
 
@@ -109,7 +110,7 @@
     }
 
     .product-form-input {
-        @apply mt-1.5 block min-h-11 w-full field-sizing-content resize-none rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
+        @apply block min-h-11 w-full field-sizing-content resize-none rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
     }
 
     .dashboard-washi {

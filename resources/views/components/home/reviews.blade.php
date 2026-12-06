@@ -7,7 +7,7 @@
             pelanggan</h2>
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             @foreach ($reviews as $review)
-                <x-review-card :review="$review" />
+                <x-reviews.card :review="$review" />
             @endforeach
         </div>
         @if ($hasMore)

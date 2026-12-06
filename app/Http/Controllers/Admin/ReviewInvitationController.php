@@ -8,6 +8,9 @@ use Illuminate\Http\RedirectResponse;
 
 class ReviewInvitationController extends Controller
 {
+    /**
+     * Return the shareable token once. Only its hash belongs in the invitation table.
+     */
     public function __invoke(): RedirectResponse
     {
         $token = bin2hex(random_bytes(32));

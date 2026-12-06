@@ -11,7 +11,7 @@
             </header>
             <div class="my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($reviews as $review)
-                    <x-review-card :review="$review" />
+                    <x-reviews.card :review="$review" />
                 @empty
                     <p class="col-span-full rounded-2xl bg-washi p-6">Belum ada ulasan di halaman ini.</p>
                 @endforelse

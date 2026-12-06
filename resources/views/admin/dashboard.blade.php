@@ -25,7 +25,7 @@
             <div class="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:grid-cols-4">
                 @foreach ([
                         ['Varian menu', $productCount, 'admin.products.index', null],
-                        ['Paket bundle', $bundleCount, null, 'Mencakup semua paket yang terdaftar, termasuk paket nonaktif.'],
+                        ['Paket bundle', $bundleCount, 'admin.bundles.index', null],
                         ['Promo aktif', $activePromotionCount, null, 'Menghitung promo yang ditandai aktif di katalog.'],
                         ['Ulasan menunggu', $pendingReviewCount, 'admin.reviews.index', null],
                     ] as [$label, $count, $destination, $detail])

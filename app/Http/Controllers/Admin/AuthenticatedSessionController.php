@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -14,7 +14,7 @@ class AuthenticatedSessionController extends Controller
 {
     public function create(): View
     {
-        return view('auth.login');
+        return view('admin.auth.login');
     }
 
     public function store(Request $request): RedirectResponse
@@ -26,8 +26,9 @@ class AuthenticatedSessionController extends Controller
             return back()->withErrors(['email' => 'Terlalu banyak percobaan login. Coba lagi sebentar.'])->onlyInput('email');
         }
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials + ['role' => 'admin'], $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
+
             return back()->withErrors(['email' => 'Email atau password tidak sesuai.'])->onlyInput('email');
         }
 
@@ -40,7 +41,6 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();
-        Session::flush();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

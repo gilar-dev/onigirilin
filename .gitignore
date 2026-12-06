@@ -3,6 +3,12 @@
 .env
 .env.backup
 .env.production
+.env.*
+!.env.example
+/users
+/users-journal
+/users-wal
+/users-shm
 .phpactor.json
 .phpunit.result.cache
 /.codex

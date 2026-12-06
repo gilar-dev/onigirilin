@@ -8,9 +8,14 @@
         <x-home.highlights />
 
         <x-home.catalog>
-            <x-products />
+            <x-home.products :products="$products" />
             <x-home.reviews :reviews="$reviews" :has-more="$hasMoreReviews" />
-            <x-home.bundles />
+            {{-- Once the admin manages bundles, an empty selection must also hide the original offers. --}}
+            @if ($hasManagedBundles)
+                <x-home.bundle-catalog :bundles="$bundles" />
+            @else
+                <x-home.bundles />
+            @endif
         </x-home.catalog>
 
         <x-home.story />

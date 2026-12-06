@@ -6,11 +6,11 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreProductRequest extends FormRequest
+class ProductRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
-        if (! $this->filled('slug') && is_string($this->input('name'))) {
+        if ($this->isMethod('POST') && ! $this->filled('slug') && is_string($this->input('name'))) {
             $this->merge([
                 'slug' => trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', mb_strtolower($this->input('name'))) ?? '', '-'),
             ]);
@@ -22,7 +22,7 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->role === 'admin';
+        return $this->user()?->isAdmin() ?? false;
     }
 
     /**
@@ -34,7 +34,7 @@ class StoreProductRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:120'],
-            'slug' => ['required', 'string', 'max:150', 'alpha_dash', Rule::unique('products')],
+            'slug' => ['required', 'string', 'max:150', 'alpha_dash', Rule::unique('products')->ignore($this->route('product'))],
             'short_description' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'integer', 'min:0'],

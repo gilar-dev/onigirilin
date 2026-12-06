@@ -17,9 +17,10 @@ class RedirectLaravelCloudDomain
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (str_ends_with($request->getHost(), ".laravel.cloud")) {
-            return redirect()->away("https://onigirilin.store", 301);
+        if (str_ends_with($request->getHost(), '.laravel.cloud')) {
+            return redirect()->away('https://onigirilin.store', 301);
         }
+
         return $next($request);
     }
 }

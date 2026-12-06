@@ -1,7 +1,10 @@
 @extends('layouts.admin')
+@section('title', 'Varian Produk · Onigirilin')
+@section('body-class', 'dashboard-washi')
 @section('content')
     <div class="flex items-center justify-between">
-        <h1 class="text-3xl font-black">Menu onigiri</h1><a href="{{ route('admin.products.create') }}"
+        <h1 class="text-3xl font-black">Menu onigiri</h1>
+        <a href="{{ route('admin.products.create') }}"
             class="rounded-xl bg-vermillion px-4 py-3 font-bold text-washi">Tambah menu</a>
     </div>
     <div class="mt-6 overflow-x-auto rounded-2xl border-2 border-nori bg-white">

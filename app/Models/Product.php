@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Storage;
 #[Fillable(['name', 'slug', 'short_description', 'description', 'price', 'image_path', 'is_active', 'is_available', 'sort_order'])]
 class Product extends Model
 {
+    /**
+     * Uploaded photos use the public disk's origin. Older catalog entries
+     * store paths relative to the application's public directory.
+     */
     public function photoUrl(): ?string
     {
         if (! $this->image_path) {

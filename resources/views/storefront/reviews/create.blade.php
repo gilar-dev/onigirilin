@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @section('title', 'Ulasan pelanggan | Onigirilin')
 @section('content')
     <main class="dashboard-washi min-h-screen px-4 py-8 sm:py-14">

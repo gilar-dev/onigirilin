@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Storefront;
 
+use App\Http\Controllers\Controller;
 use App\Mail\ReviewSubmitted;
 use App\Models\Review;
 use App\Models\ReviewInvitation;
@@ -18,6 +19,10 @@ class CustomerReviewController extends Controller
         return $this->page($this->availableInvitation($token)->exists() ? 'form' : 'unavailable', $token);
     }
 
+    /**
+     * Claim the invitation and save the review in one transaction. The conditional
+     * update admits only one submission even when two requests pass validation.
+     */
     public function store(Request $request, string $token): Response
     {
         if (! $this->availableInvitation($token)->exists()) {
@@ -33,7 +38,12 @@ class CustomerReviewController extends Controller
                 return null;
             }
             $invitation = ReviewInvitation::where('token_hash', hash('sha256', $token))->firstOrFail();
-            return Review::create($data + ['order_id' => $invitation->order_id, 'customer_id' => $invitation->order?->customer_id, 'status' => 'pending']);
+
+            return Review::create($data + [
+                'order_id' => $invitation->order_id,
+                'customer_id' => $invitation->order?->customer_id,
+                'status' => 'pending',
+            ]);
         });
 
         if (! $review) {
@@ -45,18 +55,28 @@ class CustomerReviewController extends Controller
         return $this->page('received');
     }
 
+    /**
+     * Standalone links can remain valid until first use. Invitations linked
+     * to an order also require that order to have been completed.
+     *
+     * @return Builder<ReviewInvitation>
+     */
     private function availableInvitation(string $token): Builder
     {
-        return ReviewInvitation::where('token_hash', hash('sha256', $token))
+        return ReviewInvitation::query()->where('token_hash', hash('sha256', $token))
             ->whereNull('used_at')
             ->where(fn (Builder $query): Builder => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
             ->where(fn (Builder $query): Builder => $query->whereNull('order_id')
                 ->orWhereHas('order', fn (Builder $orders): Builder => $orders->where('status', 'completed')));
     }
 
+    /**
+     * The URL contains a one-time token. Keep it out of referrers and search
+     * results, and prevent caches from serving a form after the link is used.
+     */
     private function page(string $state, string $token = ''): Response
     {
-        return response()->view('customer-review', compact('state', 'token'), $state === 'unavailable' ? 410 : 200)
+        return response()->view('storefront.reviews.create', compact('state', 'token'), $state === 'unavailable' ? 410 : 200)
             ->header('Cache-Control', 'no-store')->header('Referrer-Policy', 'no-referrer')->header('X-Robots-Tag', 'noindex');
     }
 }
