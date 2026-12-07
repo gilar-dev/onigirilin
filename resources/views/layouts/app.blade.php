@@ -32,7 +32,7 @@
     @stack("og")
 </head>
 
-<body class="font-sans text-nori antialiased @yield('body-class')">
+<body class="flex min-h-dvh flex-col font-sans text-nori antialiased @yield('body-class')">
     @yield("content")
     <x-home.footer />
 </body>

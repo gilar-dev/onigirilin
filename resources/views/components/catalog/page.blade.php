@@ -1,6 +1,6 @@
 @props(['title', 'description', 'items', 'emptyMessage'])
 
-<main class="mx-auto min-h-screen max-w-6xl px-5 py-8 sm:py-12">
+<main class="mx-auto w-full max-w-6xl px-5 py-8 sm:py-12">
     <a class="review-link bg-washi" href="{{ route('home') }}#menu">← Kembali ke beranda</a>
 
     <header class="home-intro relative mt-5 overflow-hidden rounded-3xl border-2 border-nori bg-vermillion text-washi shadow-[4px_4px_0_var(--color-nori)]">

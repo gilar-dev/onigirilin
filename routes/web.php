@@ -36,7 +36,7 @@ Route::middleware('guest')->group(function (): void {
  */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', DashboardController::class)->name('dashboard');
-    Route::resource('products', ProductController::class)->only(['index', 'create', 'store', 'esit', 'update']);
+    Route::resource('products', ProductController::class)->only(['index', 'create', 'store', 'edit', 'update']);
     Route::resource('bundles', BundleController::class)->only(['index', 'create', 'store', 'edit', 'update']);
     Route::get('promotions', [PromotionController::class, 'index'])->name('promotions.index');
     Route::get('reviews', [ReviewController::class, 'index'])->name('reviews.index');

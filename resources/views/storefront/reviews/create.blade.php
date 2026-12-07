@@ -2,7 +2,7 @@
 
 @section('title', 'Ulasan pelanggan | Onigirilin')
 @section('content')
-    <main class="dashboard-washi min-h-screen px-4 py-8 sm:py-14">
+    <main class="dashboard-washi grow px-4 py-8 sm:py-14">
         <div class="mx-auto max-w-lg">
             <a href="{{ route('home') }}" class="font-brand text-3xl text-vermillion">onigirilin</a>
             @if ($state === 'form')

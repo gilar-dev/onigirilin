@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Ulasan pelanggan | Onigirilin')
 @section('content')
-    <main class="dashboard-washi min-h-screen px-5 py-8 text-nori sm:py-12">
+    <main class="dashboard-washi grow px-5 py-8 text-nori sm:py-12">
         <div class="mx-auto max-w-6xl">
             <a class="review-link bg-washi text-nori" href="{{ route('home') }}">← Kembali ke beranda</a>
             <header class="mt-5 rounded-3xl border-b-4 border-yogya bg-nori p-7 text-washi sm:p-10">

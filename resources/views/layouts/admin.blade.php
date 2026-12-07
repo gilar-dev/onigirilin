@@ -12,8 +12,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-washi text-nori @yield('body-class')">
-    <div class="mx-auto max-w-6xl px-5 py-6">
+<body class="flex min-h-dvh flex-col bg-washi text-nori @yield('body-class')">
+    <div class="mx-auto w-full max-w-6xl px-5 py-6">
         <header class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b-2 border-nori pb-5">
             <a href="{{ route('home') }}" title="Beranda"
                 class="dashboard-action admin-header-action font-brand text-3xl font-bold text-vermillion hover:bg-white/70 active:bg-white">onigirilin</a>
@@ -46,9 +46,9 @@
         @endif
 
         @yield('content')
-
-        <x-home.footer />
     </div>
+
+    <x-home.footer />
 </body>
 
 </html>
