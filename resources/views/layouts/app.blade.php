@@ -34,6 +34,7 @@
 
 <body class="font-sans text-nori antialiased @yield('body-class')">
     @yield("content")
+    <x-home.footer />
 </body>
 
 </html>

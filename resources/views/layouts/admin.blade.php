@@ -47,6 +47,7 @@
 
         @yield('content')
 
+        <x-home.footer />
     </div>
 </body>
 

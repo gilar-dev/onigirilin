@@ -22,6 +22,5 @@
 
         <x-home.story />
         <x-home.order-cta />
-        <x-home.footer />
     </main>
 @endsection
