@@ -113,6 +113,18 @@
         @apply block min-h-11 w-full field-sizing-content resize-none rounded-xl border border-nori/30 bg-white px-3 py-2 text-base hover:border-nori/60 focus-visible:border-nori focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yogya read-only:bg-washi aria-invalid:border-vermillion motion-safe:transition-colors;
     }
 
+    .diagonal-strips {
+        @apply absolute bottom-0 left-0 h-28 w-full;
+        background-image: repeating-linear-gradient(135deg, rgba(248, 240, 223, .12) 0, rgba(248, 240, 223, .12) 2px, transparent 2px, transparent 14px);
+    }
+
+    .corner-circle {
+        background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 7px, rgb(183 123 59 / 24%) 7px 8px);
+        background-position: right bottom;
+        background-size: 3.5rem 3.5rem;
+        background-repeat: no-repeat;
+    }
+
     .dashboard-washi {
         --petal: rgb(183 123 59 / 14%);
         background-image:

@@ -2,7 +2,7 @@
 
 Katalog onigiri untuk usaha rumahan di Yogyakarta. Pelanggan dapat melihat isi dan harga paket, memilih varian, lalu membuka WhatsApp dengan pesan yang sudah terisi. Pemilik toko mengonfirmasi pesanan dan pembayaran secara manual.
 
-![Onigiri Onigirilin dalam kemasan](public/images/onigiri-packaging.jpg)
+![Onigiri Onigirilin dalam kemasan](public/images/menu-onigiri.jpg)
 
 ## Fitur
 

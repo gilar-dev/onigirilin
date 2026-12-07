@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
+@section('body-class', 'dashboard-washi')
 @section('content')
-    <x-home.navigation :is-admin="$isAdmin" :has-reviews="$reviews->isNotEmpty()" />
+    <x-home.navigation :is-admin="$isAdmin" />
 
     <main class="overflow-hidden">
         <x-home.hero />
@@ -14,6 +15,7 @@
             @if ($hasManagedBundles)
                 <x-home.bundle-catalog :bundles="$bundles" />
             @else
+                {{-- Use default bundle templates --}}
                 <x-home.bundles />
             @endif
         </x-home.catalog>

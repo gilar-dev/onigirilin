@@ -2,9 +2,7 @@
     <div class="absolute -left-32 top-20 h-80 w-80 rounded-full border-34 border-washi/10"></div>
     <div class="absolute -right-40 -top-28 h-96 w-96 rounded-full border-42 border-[#f6cf40]/35">
     </div>
-    <div
-        class="absolute bottom-0 left-0 h-28 w-full bg-[repeating-linear-gradient(135deg,rgba(248,240,223,.12)_0,rgba(248,240,223,.12)_2px,transparent_2px,transparent_14px)]">
-    </div>
+    <div class="diagonal-strips"></div>
 
     <div id="beranda"
         class="relative mx-auto grid max-w-7xl scroll-mt-18 items-center gap-10 px-6 pb-28 pt-12 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pb-32 lg:pt-20">

@@ -32,7 +32,7 @@
     @stack("og")
 </head>
 
-<body class="font-sans text-nori antialiased">
+<body class="font-sans text-nori antialiased @yield('body-class')">
     @yield("content")
 </body>
 

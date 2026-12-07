@@ -16,7 +16,9 @@ class ProductController extends Controller
 {
     public function index(): View
     {
-        return view('admin.products.index', ['products' => Product::orderBy('sort_order')->orderBy('name')->paginate(15)]);
+        return view('admin.products.index', [
+            'products' => Product::orderBy('sort_order')->orderBy('name')->paginate(15)
+        ]);
     }
 
     public function create(): View
