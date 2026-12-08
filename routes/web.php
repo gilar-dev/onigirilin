@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ReviewInvitationController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Storefront\CustomerReviewController;
 use App\Http\Controllers\Storefront\LandingPageController;
 use App\Http\Controllers\Storefront\PublishedReviewController;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Route;
  * Public routes where anyone can access it
  */
 Route::get('/', LandingPageController::class)->name('home');
+Route::get('/sitemap', [SitemapController::class, 'index'])->name('sitemap.index');
+Route::get('/sitemap.xml', [SitemapController::class, 'xml'])->name('sitemap');
 Route::get('/products', [LandingPageController::class, 'products'])->name('products.index');
 Route::get('/bundles', [LandingPageController::class, 'bundles'])->name('bundles.index');
 Route::get('/reviews', PublishedReviewController::class)->name('reviews.index');

@@ -8,7 +8,7 @@
                 <img src="{{ $url }}" alt="{{ $product->name }}" loading="lazy" class="aspect-3/2 w-full object-cover">
             @endif
             <div class="flex grow flex-col border-t-4 border-yogya p-5 sm:p-6">
-                <h3 class="text-2xl font-black">{{ $product->name }}</h3>
+                <h3 class="text-2xl font-chewy">{{ $product->name }}</h3>
                 <p class="mt-2 text-sm leading-6 text-nori/70">{{ $product->short_description }}</p>
                 <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
                     <p class="text-2xl font-black text-vermillion">Rp{{ number_format($product->price, 0, ',', '.') }}</p>

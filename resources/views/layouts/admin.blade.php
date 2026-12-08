@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <x-pwa.head />
-    <title>
-        @yield('title', 'Onigirilin — Admin Dashboard')
-    </title>
+    <title>Dasbor Admin — Onigirilin</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

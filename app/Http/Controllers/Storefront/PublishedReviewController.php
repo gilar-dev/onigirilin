@@ -14,7 +14,7 @@ class PublishedReviewController extends Controller
      */
     public function __invoke(): View
     {
-        $columns = ['displpay_name', 'rating', 'comment', 'created_at'];
+        $columns = ['display_name', 'rating', 'comment', 'created_at'];
 
         return view('storefront.reviews.index', [
             'reviews' => Review::published()->paginate(12, $columns)

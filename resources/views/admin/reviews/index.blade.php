@@ -1,5 +1,4 @@
 @extends('layouts.admin')
-@section('title', 'Ulasan — Onigirilin')
 @section('body-class', 'dashboard-washi')
 @section('content')
     <h1 class="text-3xl font-black">Moderasi ulasan</h1>
@@ -46,7 +45,7 @@
         @endforeach
     </nav>
     <div class="mt-7 mb-4 flex items-center gap-3">
-        <h2 class="text-xl font-black">{{ $filter === 'all' ? 'Semua ulasan' : $statuses[$filter][0] }}</h2>
+        <h2 class="text-xl font-black">{{ $filter === 'all' ? 'Semua ulasan' : $statuses[(string) $filter][0] }}</h2>
         <span class="rounded-full bg-[#f6cf40] px-3 py-1 text-sm font-bold tabular-nums">
             {{ number_format($reviews->total(), 0, ',', '.') }} ulasan
         </span>
@@ -61,6 +60,7 @@
                         {{ $statuses[$review->status][0] }}
                     </span>
                 </div>
+                <i class="mt-1 text-sm font-medium">{{ str_replace('-', '/', explode(' ', $review->created_at)[0]) }}</i>
                 <p class="mt-2 wrap-anywhere">{{ $review->comment }}</p>
                 <div class="mt-4 flex flex-wrap items-center gap-3">
                     <form method="POST" action="{{ route('admin.reviews.update', $review) }}"

@@ -1,5 +1,4 @@
 @extends('layouts.admin')
-@section('title', 'Varian Produk · Onigirilin')
 @section('body-class', 'dashboard-washi')
 @section('content')
     <div class="flex items-center justify-between">

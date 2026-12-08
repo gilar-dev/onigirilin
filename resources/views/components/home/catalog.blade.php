@@ -9,7 +9,7 @@
                 <h2 class="mt-3 max-w-xl text-4xl font-black tracking-[-0.045em] text-nori sm:text-5xl">Pilih rasa
                     onigiri favoritmu.</h2>
             </div>
-            <p class="max-w-xs text-sm leading-6 text-nori/70">Mulai dari rasa creamy sampai gurih asin yang
+            <p class="max-w-xs text-sm leading-6 text-nori/70 font-medium">Mulai dari rasa creamy sampai gurih asin yang
                 pas. Mix rasa untuk pesananmu!</p>
         </div>
 

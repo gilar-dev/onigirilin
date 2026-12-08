@@ -1,5 +1,4 @@
 @extends('layouts.admin')
-@section('title', 'Promosi · Onigirilin')
 @section('body-class', 'dashboard-washi')
 @section('content')
     <div>
