@@ -22,7 +22,7 @@ class LandingPageController extends Controller
         $reviews = Review::published()->limit($limit + 1)->get($reviewColumns);
 
         return view('storefront.home', [
-            'isAdmin' => Auth::user()->role === 'admin',
+            'isAdmin' => Auth::user()?->role === 'admin',
             'products' => Product::visible()->orderBy('sort_order')->orderBy('name')->get(),
             'hasManagedBundles' => Bundle::query()->exists(),
             'bundles' => Bundle::visible()->with('products')->orderBy('sort_order')->orderBy('id')->get(),
