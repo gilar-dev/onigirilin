@@ -18,7 +18,7 @@ class AdminAccessTest extends TestCase
             $this->assertTrue(Schema::hasTable($table), $table);
         }
 
-        $this->withoutVite()->get('/')->assertOk();
+        $this->withoutVite()->get('/')->assertOk()->assertSee('/manifest.webmanifest')->assertSee('id="install-banner"', false);
         $this->get('/admin')->assertRedirect(route('login'));
         $this->get(route('login'))->assertOk()->assertViewIs('admin.auth.login');
     }
@@ -51,5 +51,7 @@ class AdminAccessTest extends TestCase
         $this->assertTrue(Hash::check($password, $admin->password));
         $this->post(route('login.store'), compact('email', 'password'))->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($admin);
+        $this->withoutVite()->get(route('admin.dashboard'))->assertOk()
+            ->assertSee('/manifest.webmanifest')->assertSee('id="install-banner"', false);
     }
 }

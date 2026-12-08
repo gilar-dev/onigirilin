@@ -10,9 +10,21 @@ use Illuminate\View\View;
 
 class ReviewController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.reviews.index', ['reviews' => Review::latest()->orderByDesc('id')->paginate(20)]);
+        $status = $request->query('status');
+
+        if ($status && \in_array($status, ['pending', 'approved', 'rejected'], true)) {
+            return view('admin.reviews.index', [
+                'reviews' => Review::where('status', $status)->latest()->orderByDesc('id')->paginate(12),
+                'filter' => $status
+            ]);
+        }
+
+        return view('admin.reviews.index', [
+            'reviews' => Review::latest()->orderByDesc('id')->paginate(12),
+            'filter' => 'all'
+        ]);
     }
 
     public function update(Request $request, Review $review): RedirectResponse

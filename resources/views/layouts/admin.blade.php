@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#c93227" />
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/menu-onigiri.jpg') }}" />
+    <x-pwa.head />
     <title>
         @yield('title', 'Onigirilin — Admin Dashboard')
     </title>
@@ -45,6 +44,9 @@
             <p class="mb-5 rounded-xl bg-green-100 p-4 text-green-800">{{ session('status') }}</p>
         @endif
 
+        @if (request()->routeIs('admin.dashboard'))
+            <x-pwa.install />
+        @endif
         @yield('content')
     </div>
 

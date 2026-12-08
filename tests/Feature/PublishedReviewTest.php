@@ -11,6 +11,34 @@ class PublishedReviewTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_status_filters_keep_the_selection_across_pages(): void
+    {
+        $this->withoutVite()->actingAs(User::factory()->create(['role' => 'admin']));
+        $url = route('admin.reviews.index');
+        $this->get($url.'?status=rejected')->assertOk()->assertSee('Tidak ada ulasan dengan status');
+
+        foreach (['approved', 'rejected', 'pending'] as $status) {
+            Review::create(['display_name' => 'Nori', 'rating' => 5, 'comment' => 'Review-'.$status, 'status' => $status]);
+        }
+
+        foreach (['all', 'pending', 'approved', 'rejected'] as $filter) {
+            $response = $this->get($url.'?status='.$filter)->assertOk()->assertViewHas('filter', $filter);
+            foreach (['pending', 'approved', 'rejected'] as $status) {
+                if ($filter === 'all' || $filter === $status) {
+                    $response->assertSee('Review-'.$status);
+                } else {
+                    $response->assertDontSee('Review-'.$status);
+                }
+            }
+        }
+
+        foreach (range(1, 12) as $index) {
+            Review::create(['display_name' => 'Nori', 'rating' => 4, 'comment' => 'Baru '.$index, 'status' => 'pending']);
+        }
+        $this->get($url.'?status=pending')->assertOk()->assertSee('status=pending&page=2');
+        $this->get($url.'?status=pending&page=2')->assertOk()->assertSee('Review-pending')->assertDontSee('Review-approved');
+    }
+
     public function test_admin_deletes_only_the_selected_review(): void
     {
         $this->withoutVite();

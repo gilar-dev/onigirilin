@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk Admin</title>@vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-pwa.head />
+    <title>Masuk Admin</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="grid min-h-screen place-items-center bg-vermillion p-6">

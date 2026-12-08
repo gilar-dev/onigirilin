@@ -1,3 +1,5 @@
+import './pwa.js';
+
 const productForm = document.querySelector('[data-auto-product-slug]');
 const mobileNav = document.querySelector('#mobile-nav');
 

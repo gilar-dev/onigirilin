@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Ulasan · Onigirilin')
+@section('title', 'Ulasan — Onigirilin')
 @section('body-class', 'dashboard-washi')
 @section('content')
     <h1 class="text-3xl font-black">Moderasi ulasan</h1>
@@ -17,16 +17,51 @@
                         value="{{ session('invitation_url') }}">
                     <button type="button"
                         class="w-full px-5 py-1 border rounded-sm hover:text-washi hover:bg-nori active:text-washi active:bg-nori"
-                        onclick="copyToClipboard(this)">Salin</button>
+                        onclick="return copyToClipboard(this)">Salin</button>
                 </div>
             </label>
         @endif
     </form>
-    <div class="mt-6 space-y-4">
+    @php
+        $statuses = [
+            'all' => ['Semua', 'fa-layer-group', 'text-nori'],
+            'pending' => ['Menunggu', 'fa-clock', 'text-amber-800 bg-amber-100'],
+            'approved' => ['Disetujui', 'fa-circle-check', 'text-emerald-800 bg-emerald-100'],
+            'rejected' => ['Ditolak', 'fa-circle-xmark', 'text-red-800 bg-red-100'],
+        ];
+    @endphp
+    <nav aria-label="Filter status ulasan"
+        class="grid grid-cols-2 gap-2 rounded-2xl border-2 border-nori bg-[#fffbf2] p-2 shadow-[3px_3px_0_var(--color-nori)] sm:grid-cols-4">
+        @foreach ($statuses as $status => [$label, $icon])
+            <a href="{{ route('admin.reviews.index', ['status' => $status]) }}"
+                @if ($filter === $status) aria-current="page" @endif
+                @class([
+                    'dashboard-action flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermillion sm:text-base',
+                    'bg-nori text-washi shadow-sm' => $filter === $status,
+                    'text-nori hover:bg-washi hover:text-vermillion active:bg-[#f6cf40]' => $filter !== $status,
+                ])>
+                <i aria-hidden="true" @class(['fa-solid', $icon, 'text-[#f6cf40]' => $filter === $status])></i>
+                {{ $label }}
+            </a>
+        @endforeach
+    </nav>
+    <div class="mt-7 mb-4 flex items-center gap-3">
+        <h2 class="text-xl font-black">{{ $filter === 'all' ? 'Semua ulasan' : $statuses[$filter][0] }}</h2>
+        <span class="rounded-full bg-[#f6cf40] px-3 py-1 text-sm font-bold tabular-nums">
+            {{ number_format($reviews->total(), 0, ',', '.') }} ulasan
+        </span>
+    </div>
+    <div class="space-y-4">
         @forelse($reviews as $review)
             <article class="rounded-2xl border-2 border-nori bg-white p-5 dashboard-stat">
-                <p class="font-black">{{ $review->display_name }} · {{ $review->rating }}/5</p>
-                <p class="mt-2">{{ $review->comment }}</p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-black wrap-anywhere">{{ $review->display_name }} · {{ $review->rating }}/5</p>
+                    <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold {{ $statuses[$review->status][2] }}">
+                        <i aria-hidden="true" class="fa-solid {{ $statuses[$review->status][1] }}"></i>
+                        {{ $statuses[$review->status][0] }}
+                    </span>
+                </div>
+                <p class="mt-2 wrap-anywhere">{{ $review->comment }}</p>
                 <div class="mt-4 flex flex-wrap items-center gap-3">
                     <form method="POST" action="{{ route('admin.reviews.update', $review) }}"
                         class="flex flex-wrap items-center gap-3">
@@ -55,8 +90,15 @@
                 </div>
             </article>
         @empty
-            <p>Belum ada ulasan.</p>
+            <div class="dashboard-stat p-8 text-center">
+                @if ($filter === 'all')
+                    <p class="font-bold">Belum ada ulasan.</p>
+                @else
+                    <p class="font-bold">Tidak ada ulasan dengan status “{{ $statuses[$filter][0] }}”.</p>
+                    <a class="review-link mt-4 text-vermillion" href="{{ route('admin.reviews.index') }}">Lihat semua ulasan</a>
+                @endif
+            </div>
         @endforelse
     </div>
-    <div class="mt-5">{{ $reviews->links() }}</div>
+    <div class="mt-5">{{ $reviews->appends(['status' => $filter])->links() }}</div>
 @endsection

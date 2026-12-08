@@ -30,7 +30,8 @@
                         ['Ulasan menunggu', $pendingReviewCount, 'admin.reviews.index', null],
                     ] as [$label, $count, $destination, $detail])
                     @if ($destination)
-                        <a href="{{ route($destination) }}" class="dashboard-stat dashboard-action dashboard-stat-control">
+                        <a href="{{ route($destination, str_contains($destination, 'reviews') ? ['status' => 'pending'] : []) }}"
+                            class="dashboard-stat dashboard-action dashboard-stat-control">
                             <span>{{ $label }}</span>
                             <strong>{{ $count }}</strong>
                             <span class="text-xs">Lihat daftar <span aria-hidden="true">→</span></span>

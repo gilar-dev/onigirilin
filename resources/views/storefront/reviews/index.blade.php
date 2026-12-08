@@ -1,3 +1,4 @@
+@props(['reviews'])
 @extends('layouts.app')
 @section('title', 'Ulasan pelanggan | Onigirilin')
 @section('content')

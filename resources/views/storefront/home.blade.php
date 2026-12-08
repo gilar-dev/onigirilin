@@ -3,6 +3,7 @@
 @section('body-class', 'dashboard-washi')
 @section('content')
     <x-home.navigation :is-admin="$isAdmin" />
+    <x-pwa.install />
 
     <main class="overflow-hidden">
         <x-home.hero />

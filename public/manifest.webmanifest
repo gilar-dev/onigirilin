@@ -1,0 +1,16 @@
+{
+    "id": "/",
+    "name": "Onigirilin",
+    "short_name": "Onigirilin",
+    "description": "Pilih varian dan paket onigiri rumahan di Yogyakarta, lalu pesan lewat WhatsApp.",
+    "lang": "id",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "theme_color": "#c93227",
+    "background_color": "#f8f0df",
+    "icons": [
+        { "src": "/icons/onigirilin-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/icons/onigirilin-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

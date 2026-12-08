@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Models\Bundle;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CatalogViewTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_catalog_pages_can_be_opened_without_data(): void
     {
         $this->withoutVite();
