@@ -1,35 +1,46 @@
 <!doctype html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#c93227">
     <meta name="robots" content="noindex">
-    <title>Sedang offline · Onigirilin</title>
+    <title>Koneksi terputus | Onigirilin</title>
     <link rel="icon" href="/icons/onigirilin-192.png">
     <style>
         body {
-            margin: 0;
             min-height: 100vh;
-            min-height: 100dvh;
+            margin: 0;
+            font: 1rem/1.55 system-ui, sans-serif;
             display: grid;
             place-items: center;
-            background: repeating-linear-gradient(135deg, #ffffff18 0 2px, transparent 2px 17px), #c93227;
             color: #17251e;
-            font: 1rem/1.55 system-ui, sans-serif;
+            background: repeating-linear-gradient(135deg, #ffffff18 0 2px, transparent 2px 17px), #c93227;
         }
+
         main {
-            margin: 1.5rem;
             max-width: 23rem;
+            margin: 1.5rem;
             padding: clamp(1.25rem, 6vw, 3rem);
             text-align: center;
-            background: #f8f0df;
             border: 2px solid;
             border-radius: 2rem;
+            background: #f8f0df;
             box-shadow: 6px 6px #17251e;
         }
-        img { width: min(11rem, 65%); height: auto; }
-        h1 { margin: .5rem 0; font-size: 1.65rem; line-height: 1.2; }
+
+        img {
+            width: min(11rem, 65%);
+            height: auto;
+        }
+
+        h1 {
+            margin: .5rem 0;
+            font-size: 1.65rem;
+            line-height: 1.2;
+        }
+
         button {
             border: 0;
             border-radius: 2rem;
@@ -40,19 +51,29 @@
             font-weight: 700;
             cursor: pointer;
         }
-        button:hover, button:focus-visible { background: #c93227; }
-        button:active { transform: translateY(2px); }
+
+        button:hover,
+        button:focus-visible {
+            background: #c93227;
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
     </style>
 </head>
+
 <body>
     <main>
         <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="/icons/onigirilin-192.png">
-            <img src="/images/onigirilin-ojigi.gif" alt="Maskot kucing Onigirilin memberi salam" width="448" height="448">
+            <img src="/images/onigirilin-ojigi.gif" alt="Maskot kucing Onigirilin memberi salam" width="448"
+                height="448">
         </picture>
         <h1>Koneksi terputus</h1>
         <p>Sambungkan kembali perangkatmu ke internet untuk membuka Onigirilin.</p>
         <button type="button" onclick="location.reload()">Coba lagi</button>
     </main>
 </body>
+
 </html>

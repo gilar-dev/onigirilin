@@ -45,7 +45,7 @@ class ReviewSubmitted extends Mailable implements ShouldQueue
             'review_id' => $this->review->getKey(),
             'mailer' => $this->mailer ?? config('mail.default'),
             'exception_class' => $exception::class,
-            'exception_code' => $exception->getCode(),
+            'exception_code' => $exception->getCode()
         ]);
     }
 }
