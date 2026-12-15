@@ -12,8 +12,8 @@ if (banner && window.isSecureContext && !standalone.matches && !navigator.standa
 }
 
 function setupInstallBanner(banner) {
-    const install = banner.getElementById('install-app');
-    const dismiss = banner.getElementById('dismiss-install');
+    const install = banner.querySelector('#install-app');
+    const dismiss = banner.querySelector('#dismiss-install');
     const storageKey = 'onigirilin:install-dismissed';
     let pendingPrompt;
 
@@ -59,4 +59,14 @@ function setupInstallBanner(banner) {
             console.warn('Gunakan menu instalasi di browser.', error);
         }
     });
+
+    // Safari on iPhone and iPad uses the Share sheet for installation.
+    const isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isiOS && /Version\/.*Safari/.test(navigator.userAgent) && !('onbeforeinstallprompt' in window)) {
+        install.hidden = true;
+        banner.querySelector('#install-description').textContent =
+            'Ketuk Bagikan, pilih Tambah ke Layar Utama, lalu ketuk Tambah.';
+        banner.hidden = false;
+    }
 }
